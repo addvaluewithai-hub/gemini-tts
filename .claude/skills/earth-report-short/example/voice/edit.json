@@ -1,0 +1,97 @@
+{
+ "level": -19.0,
+ "lead": 0.1,
+ "lines": [
+  {
+   "take": "a3",
+   "request": "techforbadguys-v2a-bleach-a3.json",
+   "turn": 0,
+   "maxpause": 0.36,
+   "gap": 0.55
+  },
+  {
+   "take": "a3",
+   "request": "techforbadguys-v2a-bleach-a3.json",
+   "turn": 1,
+   "gain": 1.5,
+   "maxpause": 0.25,
+   "gap": 0.3
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "maxpause": 0.25,
+   "gap": 0.18
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "tempo": 1.08,
+   "maxpause": 0.28,
+   "gap": 0.4
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "tempo": 1.08,
+   "maxpause": 0.25,
+   "gap": 0.25
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "maxpause": 0.26,
+   "gap": 0.2
+  },
+  {
+   "take": "b1",
+   "request": "techforbadguys-v2a-bleach-b1.json",
+   "tempo": 1.05,
+   "maxpause": 0.42,
+   "gap": 0.3
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "pre": 0.45,
+   "gain": 2.5,
+   "gap": 0.2
+  },
+  {
+   "take": "b2",
+   "request": "techforbadguys-v2a-bleach-b2.json",
+   "tempo": 1.07,
+   "maxpause": 0.28,
+   "gap": 0.25
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "tempo": 1.05,
+   "maxpause": 0.26,
+   "gap": 0.25
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "tempo": 1.1,
+   "maxpause": 0.3,
+   "gap": 0.45
+  },
+  {
+   "take": "a2",
+   "request": "techforbadguys-v2a-bleach-a2.json",
+   "pre": 1.05,
+   "gain": -1.0,
+   "maxpause": 0.28,
+   "gap": 0.4
+  },
+  {
+   "take": "a3",
+   "request": "techforbadguys-v2a-bleach-a3.json",
+   "turn": 2,
+   "maxpause": 0.42,
+   "gap": 0.25
+  }
+ ]
+}
