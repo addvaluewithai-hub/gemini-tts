@@ -8,7 +8,7 @@ SR = 48000; TAU = 2 * np.pi
 tl = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); TOTAL = D["total"]
 W = lambda n, i: tl["lines"][n - 1]["words"][i]["s"]; LS = lambda n: tl["lines"][n - 1]["t0"]; LE = lambda n: tl["lines"][n - 1]["t1"]
 WE = lambda n, i: tl["lines"][n - 1]["words"][i]["e"]
-S = dict(s2=LS(3) - 0.16, s3=LS(4) - 0.16, s4=LS(7) - 0.16, s5=LS(8) - 0.16, s6=LS(9) - 0.16, s7=LS(10) - 0.16, s8=LS(11) - 0.16, end=tl["voice_end"] + 0.3)
+S = dict(s2=LS(3) - 0.16, s3=LS(4) - 0.16, s4=LS(7) - 0.16, s5=LS(9) - 0.16, s6=LS(10) - 0.16, s7=LS(11) - 0.16, s8=LS(12) - 0.16, s9=LS(13) - 0.16, end=tl["voice_end"] + 0.3)
 rs = np.random.RandomState(7)
 def tt(d): return np.arange(int(d * SR)) / SR
 def noise(d, lo=0, hi=24000):
@@ -59,50 +59,49 @@ def bell(g=1): t = tt(2.2); return sum(a * np.sin(TAU * f * t) * np.exp(-t * r) 
 P = fx.put
 land = lambda t0, d=0.42: t0 + d * 0.36
 tick = lambda g=1: click(3200, g)
-# 1. hook: the two choices drop, the countdown ticks, since flies into the slot and is wrong
-P(0.25, whoosh(0.3, False), 0.2); P(land(0.25), thud(0.7, 100), 0.35); P(land(0.35), thud(0.7, 120), 0.35)
-r0, r1 = W(1, 6), LS(2) + 0.1
+# 1. hook: the quiz is on screen from the first frame; the countdown ticks until line 2
+P(0.12, whoosh(0.3, False), 0.2); P(land(0.12), thud(0.7, 100), 0.35); P(land(0.22), thud(0.7, 120), 0.35)
 k = 0
-while r0 + k * 0.25 < r1: P(r0 + k * 0.25, tick(0.6), 0.25 + 0.02 * k); k += 1
+while 0.1 + k * 0.25 < LS(2) + 0.1: P(0.1 + k * 0.25, tick(0.6), 0.25 + 0.015 * k); k += 1
 P(W(2, 2) - 0.08, whoosh(0.3), 0.2); P(W(2, 2) + 0.22, click(1200), 0.4)
 P(W(2, 8) - 0.1, glide(420, 260, 0.35, 6, (1, .4)), 0.16); P(W(2, 8) - 0.1, thud(0.6, 90), 0.3)
 # 2. منذ splits
-P(S["s2"], whoosh(0.4), 0.25); P(W(3, 1) - 0.08, thud(0.9, 70), 0.4); P(W(3, 6) - 0.12, noise(0.2, 800, 6000) * np.exp(-tt(0.2) * 20), 0.4); P(W(3, 6) - 0.05, whoosh(0.35), 0.2)
-for k2 in range(2): P(W(3, 6) + 0.15 + k2 * 0.08, ding([7, 12][k2], d=0.5), 0.13)
-# 3. calendar and clock: bumps, page flips, the marker squeak, the clock hands, since; the hunt, the ✕, the counting, for
-P(S["s3"] - 0.16, whoosh(0.32), 0.3); P(W(4, 10) - 0.05, thud(0.5, 140), 0.25); P(W(4, 12) - 0.05, tick(0.8), 0.3); P(W(4, 7) - 0.1, ding(9, d=0.3), 0.1)
-for k2 in range(3): P(W(5, 0) - 0.1 + k2 * 0.17, sweepn(0.14, 1500, 4000, 0.6), 0.12)
-for tm in (W(5, 2) - 0.05, W(5, 7) - 0.05): P(tm, sweepn(0.4, 2500, 5000, 0.4), 0.1)
-for k2 in range(6): P(W(5, 5) - 0.1 + k2 * 0.07, tick(0.5), 0.2)
-P(W(5, 11) - 0.08, click(2600), 0.45); [P(W(5, 11) + k2 * 0.06, ding([7, 11, 14][k2], d=0.4), 0.12) for k2 in range(3)]
-P(W(6, 0) - 0.1, boing(0.6), 0.12)
-fl0, fl1 = W(6, 2) - 0.05, W(6, 6) - 0.05
-for k2 in range(7): P(fl0 + k2 * (fl1 - fl0) / 7, sweepn(0.1, 1500, 4000, 0.6), 0.1)
-P(fl1, glide(500, 300, 0.3, 6, (1, .4)), 0.15); P(fl1, thud(0.6, 90), 0.3)
-c0, c1 = W(6, 11) - 0.05, W(6, 14) - 0.08
-for k2 in range(5): P(c0 + k2 * (c1 - c0 - 0.1) / 5, tone(note(k2 * 2), 0.25, 12), 0.13)
-P(c1, click(2200), 0.45); [P(c1 + k2 * 0.06, ding([4, 9, 12][k2], d=0.4), 0.12) for k2 in range(3)]
-# 4. everyday speech: bubbles pop, foot tapping
-P(S["s4"], whoosh(0.35), 0.25)
-for tm in (W(7, 3) - 0.1, W(7, 9) - 0.1): P(tm, click(900), 0.35); P(tm, glide(300, 600, 0.15, 6, (1,)), 0.1)
-for tm in (W(7, 7) - 0.08, W(7, 12) - 0.08): P(tm, thud(0.6, 120), 0.3); P(tm, ding(12, d=0.4), 0.12)
-k2 = 0
-while S["s4"] + 0.3 + k2 * 0.45 < S["s5"] - 0.3: P(S["s4"] + 0.3 + k2 * 0.45, thud(0.3, 160), 0.15); k2 += 1
-# 5. quiz: each round a short countdown then the answer
-P(S["s5"] - 0.16, whoosh(0.3), 0.3)
-for a_, b_ in ((2, 3), (4, 6), (7, 9)):
-    t0, tA = W(8, a_) - 0.15, W(8, b_) - 0.06; P(t0, click(1400), 0.35)
+P(S["s2"], whoosh(0.4), 0.25); P(W(3, 1) - 0.08, thud(0.9, 70), 0.4); P(W(3, 7) - 0.12, noise(0.2, 800, 6000) * np.exp(-tt(0.2) * 20), 0.4); P(W(3, 7) - 0.05, whoosh(0.35), 0.2)
+for k2 in range(2): P(W(3, 7) + 0.15 + k2 * 0.08, ding([7, 12][k2], d=0.5), 0.13)
+# 3. the dictionary card and the timeline
+P(S["s3"] - 0.16, whoosh(0.32), 0.3); P(W(4, 0) - 0.1, click(1500), 0.3)
+for tm in (W(4, 3), W(5, 1)): P(tm - 0.05, thud(0.5, 130), 0.25); P(tm - 0.05, click(2000), 0.25)
+for i in (6, 7, 8, 9): P(W(4, i) - 0.05, click(2300, 0.4), 0.12)
+for i in (4, 5, 6, 7): P(W(5, i) - 0.05, click(2300, 0.4), 0.12)
+P(land(W(4, 10) - 0.08, 0.35), thud(0.8, 80), 0.4)
+for tm in (W(4, 18), W(4, 21), W(4, 24), W(5, 18), W(5, 21)): P(tm - 0.1, ding(9, d=0.3), 0.1)
+P(W(5, 9) - 0.05, sweepn(max(0.4, W(5, 16) - W(5, 9) + 0.2), 300, 1500, 0.6), 0.12)
+P(W(6, 1) - 0.08, ding(7, d=0.5), 0.12); P(W(6, 6) - 0.08, ding(11, d=0.5), 0.12)
+# 4. counting
+P(S["s4"], whoosh(0.35), 0.25); P(W(7, 3) - 0.1, boing(0.6), 0.12); P(W(7, 6), ding(12, d=0.4), 0.12); P(W(7, 10), glide(500, 300, 0.3, 6, (1, .4)), 0.12)
+for j, i in enumerate((2, 3, 4, 5, 6)): P(W(8, i) - 0.05, tone(note(j * 2), 0.25, 12), 0.13)
+P(W(8, 9) - 0.08, click(2200), 0.45); [P(W(8, 9) + k2 * 0.06, ding([4, 9, 12][k2], d=0.4), 0.12) for k2 in range(3)]
+# 5. Peek counts to 2020 and gives up
+P(S["s5"] - 0.16, whoosh(0.32), 0.25)
+for j, i in enumerate((2, 3, 4)): P(W(9, i) - 0.05, tone(note(j * 2), 0.25, 12), 0.12)
+P(W(9, 5) - 0.1, glide(500, 180, 0.5, 4, (1, .4)), 0.14); P(W(9, 12) - 0.1, thud(0.7, 110), 0.3); P(W(9, 12) - 0.1, click(1600), 0.3)
+P(W(9, 15) - 0.08, click(2600), 0.45); [P(W(9, 15) + k2 * 0.06, ding([7, 11, 14][k2], d=0.4), 0.12) for k2 in range(3)]
+# 6. quiz with the trap
+P(S["s6"] - 0.16, whoosh(0.3), 0.3)
+for a_, b_, trap in ((2, 4, None), (5, 6, None), (7, 17, 9)):
+    t0, tA = W(10, a_) - 0.15, W(10, b_) - 0.06; P(t0, click(1400), 0.35); stop = W(10, trap) - 0.1 if trap else tA
     k3 = 0
-    while t0 + 0.2 + k3 * 0.22 < tA: P(t0 + 0.2 + k3 * 0.22, tick(0.5), 0.2); k3 += 1
+    while t0 + 0.2 + k3 * 0.22 < stop: P(t0 + 0.2 + k3 * 0.22, tick(0.5), 0.2); k3 += 1
+    if trap: P(stop, siren(0.5), 0.08); P(stop, whoosh(0.25), 0.25); P(stop + 0.1, boing(0.8), 0.14)
     P(tA, ding(12, d=0.5), 0.15); P(tA + 0.07, ding(16, d=0.6), 0.15); P(tA, click(2400), 0.35)
-# 6. Earth
-P(S["s6"], sweepn(0.6, 400, 2000, 0.8), 0.2); P(W(9, 9) - 0.06, sweepn(0.6, 600, 1800, 0.5), 0.12); P(W(9, 12) - 0.06, ding(7, d=0.6), 0.14)
-# 7. the stopwatch and confetti
-P(S["s7"], whoosh(0.35), 0.25)
-for k2 in range(int((LE(10) - S["s7"]) / 0.5)): P(S["s7"] + 0.2 + k2 * 0.5, tick(0.4), 0.15)
-P(W(10, 5) - 0.06, noise(0.4, 2000, 9000) * np.exp(-tt(0.4) * 8), 0.3); [P(W(10, 5) + k2 * 0.09, ding([0, 4, 7, 12][k2], d=0.5), 0.14) for k2 in range(4)]
-# 8. the question and the end card
-P(S["s8"] - 0.16, whoosh(0.35), 0.25); P(W(11, 0) - 0.12, click(1400), 0.35); P(W(11, 0) - 0.1, ding(4, d=0.5), 0.15); P(LE(11) - 0.1, boing(0.7), 0.15)
+# 7. Earth
+P(S["s7"], sweepn(0.6, 400, 2000, 0.8), 0.2); P(W(11, 7) - 0.06, sweepn(0.6, 600, 1800, 0.5), 0.12); P(W(11, 10) - 0.06, ding(7, d=0.6), 0.14)
+# 8. the stopwatch and confetti
+P(S["s8"], whoosh(0.35), 0.25)
+for k2 in range(int((LE(12) - S["s8"]) / 0.5)): P(S["s8"] + 0.2 + k2 * 0.5, tick(0.4), 0.15)
+P(W(12, 5) - 0.06, noise(0.4, 2000, 9000) * np.exp(-tt(0.4) * 8), 0.3); [P(W(12, 5) + k2 * 0.09, ding([0, 4, 7, 12][k2], d=0.5), 0.14) for k2 in range(4)]
+# 9. the question and the end card
+P(S["s9"] - 0.16, whoosh(0.35), 0.25); P(W(13, 0) - 0.12, click(1400), 0.35); P(W(13, 0) - 0.1, ding(4, d=0.5), 0.15); P(LE(13) - 0.1, boing(0.7), 0.15)
 aE = S["end"]; P(aE, whoosh(0.4), 0.3); P(aE + 0.3, bell(), 0.28); P(aE + 0.85, bell(), 0.12); P(aE + 0.55, ding(11, d=0.7), 0.15)
 # ---- music: a sneaky plucked bass and marimba that change character with the scenes
 def pluck(semi, d=0.5, g=1): return tone(note(semi - 24), d, 7, 0.003, (1, .5, .25, .12)) * g
@@ -123,9 +122,9 @@ sneak = [0, None, 3, None, 5, 6, 7, None, 0, None, 3, None, 2, None, -2, None]; 
 march = [0, 0, 7, None, 0, 0, 7, 5, 3, 3, 10, None, 3, 3, 7, 5]; marchLead = [12, None, 15, 12, 19, None, 15, None, 15, None, 19, 15, 22, None, 19, None]
 calm = [3, None, None, None, 10, None, None, None, 8, None, None, None, 10, None, None, None]
 happy = [3, None, 10, None, 7, None, 10, None, 8, None, 12, None, 10, None, 14, None]; happyLead = [15, 19, 22, None, 19, 22, 27, None, 20, 24, 27, None, 22, 26, 29, None]
-section(0.0, S["s2"], sneak, sneakLead, g=0.85); mu.put(S["s2"] + 0.1, pad([-12, -5, 0], S["s3"] - S["s2"]), 0.13)
-section(S["s3"], S["s5"], happy, happyLead, g=0.75); section(S["s5"], S["s6"], march, marchLead, g=0.8)
-mu.put(S["s6"] + 0.1, pad([3, 10, 15], S["s7"] - S["s6"]), 0.14); section(S["s7"], S["end"] - 0.05, happy, happyLead, g=0.8)
+section(0.0, S["s2"], sneak, sneakLead, g=0.85); mu.put(S["s2"] + 0.1, pad([-12, -5, 0], S["s4"] - S["s2"]), 0.12)
+section(S["s4"], S["s6"], happy, happyLead, g=0.7); section(S["s6"], S["s7"], march, marchLead, g=0.8)
+mu.put(S["s7"] + 0.1, pad([3, 10, 15], S["s8"] - S["s7"]), 0.14); section(S["s8"], S["end"] - 0.05, happy, happyLead, g=0.8)
 def load(p):
     f = wave.open(p); x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(np.float64) / 32768; assert f.getframerate() == SR; return x
 def save(p, x):

@@ -21,8 +21,13 @@ The channel and the app are not named yet: nothing on screen names either, and t
 5. One idea, one image, repeated: give the two options a colour and an action each and keep them all film long
    (since = pink + a marker ring, for = blue + a counting hand).
 
+## The formula (owner, 2 Dec 2026)
+**Hook (a quiz) → the dictionary's own explanation, explained in Arabic → our simplification → the test.** All four
+matter. The dictionary is quoted on screen by name in plain text (no logo).
+
 ## Shape that works
-- **Hook = a quiz the viewer answers in two seconds** (the owner: "الهوك عجبني فشخ.. هنمشي عليه كتير"): the sentence
+- **Hook = a quiz the viewer answers in two seconds**, starting with «جاوب بسرعة» — never spend the first two seconds
+  reading the English aloud; the sentence is already on screen from frame one (the owner: "الهوك عجبني فشخ.. هنمشي عليه كتير"): the sentence
   with a blank, two choices, a ticking countdown, then a light sting if they chose wrong.
 - Then: why we make it (from Arabic), the test, the hook's sentence answered by the test, a quick 3-item round with
   the same quiz mechanic (one item that looks like the other answer), the two together, then a payoff that applies
@@ -31,7 +36,8 @@ The channel and the app are not named yet: nothing on screen names either, and t
 - Longer than 60 s is fine.
 
 ## Peek and voice
-- Peek only (more characters later), hat card blank (`card: ""`).
+- Peek only (more characters later), hat card blank (`card: ""`), and **in shots only** (hook, a comic moment, a
+  trap, the ending, the question), as in the bleach Short; the rest of the frame belongs to the words and props.
 - Voice on Vertex, Puck; every English word in `<lang xml:lang="en-US"><phoneme alphabet="ipa">` tags. **Use animated
   directions**: dry/deadpan directions made the model fall back to an Arabic accent on the English (s01 take b2).
 - Facts from the dictionary (Cambridge "Common mistakes" / English Grammar Today, Oxford Learner's), cited in
