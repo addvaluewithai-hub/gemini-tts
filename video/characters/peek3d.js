@@ -245,7 +245,7 @@ function newspaper(top, holes, c) {
 // Face extras live on the expression: browL, browR, browTilt, eyeScale, pupil, squint, lookY, lidL, lidR, antL, antR, sweat, blush, symbol.
 const HAT_DY = -22;
 export function peek3d(e, { face = "A", paper = "pockets", size = 1200, viewBox = "0 0 1200 1200", paperShift = 0, bob = 0, tilt = 0, bg = true, grain = true,
-  armL = null, armR = null, shrug = 0, sway = 0, bounce = 0, squash = 1, roll: showRoll = true } = {}) {
+  armL = null, armR = null, shrug = 0, sway = 0, bounce = 0, squash = 1, roll: showRoll = true, card = "PRESS" } = {}) {
   const c = FACES[face];
   const [hi, mid, lo] = c.skin;
   const arm = "M436 636 C388 690 370 772 380 832 C402 846 438 846 458 832 C460 772 472 702 490 650 Z";
@@ -324,7 +324,7 @@ export function peek3d(e, { face = "A", paper = "pockets", size = 1200, viewBox 
     <path d="M470 116 C476 92 500 80 530 76" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".16"/>
     <path d="M431 200 C480 230 720 230 769 200 L770 240 C720 268 480 268 430 240 Z" fill="url(#${G}band)"/>
     <path d="M440 208 C480 228 560 234 610 233" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/>
-    <g transform="rotate(12 716 196)" filter="url(#${G}drop)"><rect x="672" y="162" width="96" height="60" rx="5" fill="url(#${G}paper)"/><text x="720" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="24" fill="#22201C">PRESS</text></g>
+    <g transform="rotate(12 716 196)" filter="url(#${G}drop)"><rect x="672" y="162" width="96" height="60" rx="5" fill="url(#${G}paper)"/><text x="720" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="24" fill="#22201C">${card}</text></g>
     ${antenna(false)}${antenna(true)}
   </g>`;
   const low = Math.max(...c.eyes.map((q) => q.cy + q.ry));
