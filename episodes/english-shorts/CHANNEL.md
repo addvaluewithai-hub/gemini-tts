@@ -39,6 +39,10 @@ matter. The dictionary is quoted on screen by name in plain text (no logo).
   the same quiz mechanic (one item that looks like the other answer), the two together, then a payoff that applies
   the rule to the viewer (the owner loved "You've been saying it right for a whole minute.. since this video
   started"), and a fill-the-blank for the comments.
+- **The comment question:** a little hard (two blanks with different answers, or a trap), but **short to answer** —
+  the viewer types one or two words ("اكتب الكلمتين بس"); never a sentence to copy out.
+- **Not a lesson:** one situation all film long (a chat to the boss), a place and a colour per scene, the words acting
+  as characters (a bouncer, a hug), and 2–3 real jokes. Fast voice: no pauses before English words.
 - Longer than 60 s is fine.
 
 ## Peek and voice

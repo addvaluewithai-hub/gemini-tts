@@ -1,6 +1,6 @@
 # Transcript — English Shorts s03 (v2): said / told
 
-Final cut: voice 61.9 s, film 64.2 s with the end card. English in General American (IPA-tagged).
+Final cut: voice 60.6 s, film 62.9 s with the end card. English in General American (IPA-tagged).
 
 | # | Time | Spoken | English gloss |
 |---|---|---|---|
@@ -13,4 +13,4 @@ Final cut: voice 61.9 s, film 64.2 s with the end card. English in General Ameri
 | 7 | 0:39.80–0:47.74 | يلا بسرعة: He me the news? told She to me? اوعى! to في النص.. said | Quick: He … me the news? told! She … to me? Careful! 'to' in between.. said! |
 | 8 | 0:48.09–0:50.61 | ومن غير شخص خالص؟ دي حلقة جاية. | With no person at all? That's a coming episode. |
 | 9 | 0:50.91–0:54.70 | ولو حد سألك اتعلمت ده منين؟ A little alien told me. | And if anyone asks where you learned this? A little alien told me. |
-| 10 | 0:55.10–1:01.65 | املا الفراغين في الكومنتات: He to me that he his boss everything. | Fill both blanks in the comments: He … to me that he … his boss everything. |
+| 10 | 0:55.10–1:00.37 | اكتب الكلمتين بس في الكومنتات: She me what he to her. | Write just the two words in the comments: She … me what he … to her. |

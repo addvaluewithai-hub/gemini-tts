@@ -35,7 +35,7 @@ function buildCaps() {
       cur.push({ s: w.s, e: w.e, txt: clean(w.w) }); const soft = /(\.\.|[،:»]|\.\.»)$/.test(w.w), hard = !soft && /[.؟?!]$/.test(w.w);
       if (hard) flush(true); else if (cur.length >= 4 || (soft && cur.length >= 2)) flush(false); });
     flush(true);
-    for (let k = mine.length - 1; k > 0; k--) if (mine[k].words.length === 1 && !mine[k - 1].hard && mine[k - 1].words.length <= 4) { mine[k - 1].words.push(mine[k].words[0]); mine[k - 1].hard = mine[k].hard; mine.splice(k, 1); }
+    for (let k = mine.length - 1; k > 0; k--) if (mine[k].words.length === 1 && !mine[k - 1].hard && mine[k - 1].words.length <= 4 && mine[k].words[0].s - mine[k - 1].words[mine[k - 1].words.length - 1].e < 0.6) { mine[k - 1].words.push(mine[k].words[0]); mine[k - 1].hard = mine[k].hard; mine.splice(k, 1); }
     for (const c of mine) CAPS.push({ words: c.words, s: c.words[0].s - 0.05, e: c.words[c.words.length - 1].e + 0.4 });
   }
   CAPS.sort((a, b) => a.s - b.s); for (let i = 0; i + 1 < CAPS.length; i++) CAPS[i].e = Math.min(CAPS[i].e, CAPS[i + 1].s);
@@ -254,17 +254,16 @@ function sAlien(t) {
 const downArrow = (t, x, y, k) => k <= 0 ? "" : G(T(x, y + 18 * Math.abs(Math.sin(t * 4)), 0, k), `<circle r="70" fill="${C.pink}"/><path d="M0 -34 V28 M-26 4 L0 30 L26 4" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`);
 function askBubble(t, x, y, k, show) {
   if (k <= 0) return "";
-  const ar = ["املا", "الفراغين", "في", "الكومنتات"].map((w, i) => `<tspan fill="${C.pink}" fill-opacity="${n2(show(i))}">${w}</tspan>`).join(" ");
-  const bl = (op) => `<rect x="-60" y="-6" width="120" height="14" rx="7" fill="${C.ink}" opacity="${n2(op * (0.45 + 0.55 * Math.abs(Math.sin(t * 4))))}"/>`;
-  const r1 = sentenceCard([{ txt: "He", k: show(4) }, { slot: 120, svg: bl(show(4)) }, { txt: "to", k: show(5) }, { txt: "me", k: show(6) }, { txt: "that", k: show(7) }, { txt: "he", k: show(8) }], { fs: 68, gap: 14 });
-  const r2 = sentenceCard([{ slot: 120, svg: bl(show(9)) }, { txt: "his", k: show(9) }, { txt: "boss", k: show(10) }, { txt: "everything.", k: show(11) }], { fs: 68, gap: 14 });
-  return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)})"><path d="M120 190 l70 130 l-170 -110Z" fill="${C.cream}"/><rect x="-470" y="-205" width="940" height="420" rx="90" fill="${C.ink}" opacity=".35" transform="translate(10 16)"/><rect x="-470" y="-205" width="940" height="420" rx="90" fill="${C.cream}"/>
-    <text y="-80" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="62">${ar}</text><g transform="translate(0 30)">${r1}</g><g transform="translate(0 130)">${r2}</g>
-    <g transform="translate(-362 -202)"><rect x="-74" y="-46" width="148" height="92" rx="46" fill="${C.pink}"/>${[0, 1, 2].map((i) => `<circle cx="${-36 + i * 36}" cy="${n2(-8 * Math.max(0, Math.sin(t * 9 - i * 0.9)))}" r="12" fill="#fff"/>`).join("")}</g></g>`;
+  const ar = ["اكتب", "الكلمتين", "بس", "في", "الكومنتات"].map((w, i) => `<tspan fill="${C.pink}" fill-opacity="${n2(show(i))}">${w}</tspan>`).join(" ");
+  const bl = (op) => `<rect x="-55" y="-6" width="110" height="16" rx="8" fill="${C.ink}" opacity="${n2(op * (0.45 + 0.55 * Math.abs(Math.sin(t * 4))))}"/>`;
+  const r1 = sentenceCard([{ txt: "She", k: show(5) }, { slot: 110, svg: bl(show(5)) }, { txt: "me", k: show(6) }, { txt: "what", k: show(7) }, { txt: "he", k: show(8) }, { slot: 110, svg: bl(show(8)) }, { txt: "to", k: show(9) }, { txt: "her.", k: show(10) }], { fs: 60, gap: 12 });
+  return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)})"><path d="M120 150 l70 130 l-170 -110Z" fill="${C.cream}"/><rect x="-470" y="-185" width="940" height="360" rx="90" fill="${C.ink}" opacity=".35" transform="translate(10 16)"/><rect x="-470" y="-185" width="940" height="360" rx="90" fill="${C.cream}"/>
+    <text y="-50" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="58">${ar}</text><g transform="translate(0 70)">${r1}</g>
+    <g transform="translate(-362 -182)"><rect x="-74" y="-46" width="148" height="92" rx="46" fill="${C.pink}"/>${[0, 1, 2].map((i) => `<circle cx="${-36 + i * 36}" cy="${n2(-8 * Math.max(0, Math.sin(t * 9 - i * 0.9)))}" r="12" fill="#fff"/>`).join("")}</g></g>`;
 }
 function sAsk(t) {
   const a = S.s8, q = W(10, 0) - 0.12, show = (i) => tw(t, W(10, i) - 0.05, W(10, i) + 0.08, 0, 1);
-  const track = [[a, { emote: "sly", gesture: "pockets", look: 0 }], [q, { emote: "sly", gesture: "point", look: 0 }, 0.2], [W(10, 4) - 0.1, { emote: "skeptical", gesture: "presentHigh", look: -0.2, lookY: -0.8 }, 0.2], [LE(10) + 0.1, { emote: "wink", gesture: "point", look: 0 }, 0.2]];
+  const track = [[a, { emote: "sly", gesture: "pockets", look: 0 }], [q, { emote: "sly", gesture: "point", look: 0 }, 0.2], [W(10, 5) - 0.1, { emote: "skeptical", gesture: "presentHigh", look: -0.2, lookY: -0.8 }, 0.2], [LE(10) + 0.1, { emote: "wink", gesture: "point", look: 0 }, 0.2]];
   return cam(study(t), 1.02) + pk(t, track, 470, 1460, 0.98) + askBubble(t, 540, 560 + (t > q + 0.5 ? Math.sin(t * 4) * 5 : 0), pop(t, q - 0.05, 0.32), show) + downArrow(t, 880, 1150, pop(t, LE(10) - 0.1, 0.3));
 }
 function sEnd(t) {

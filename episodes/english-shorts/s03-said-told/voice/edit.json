@@ -69,12 +69,11 @@
    "gap": 0.4
   },
   {
-   "take": "v2c",
-   "request": "englishshorts-s03-v2c.json",
-   "turn": 9,
+   "take": "v2q",
+   "request": "englishshorts-s03-v2q.json",
+   "turn": 1,
    "maxpause": 0.75,
-   "gap": 0.2,
-   "tempo": 1.05
+   "gap": 0.2
   }
  ]
 }

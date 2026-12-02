@@ -11,8 +11,9 @@ too much like a lesson", "no jokes", "the last question is too easy". What chang
   hugging a whole building; the boss replying 🤨, then 👍 when it's fixed. Each scene has its own colour and place.
 - **Jokes:** «والقاموس دلوقتي بيعيّط», the bouncer, «told the whole building», «هيصدّق إنك عيّان.. بس مش هيصدّق
   الإنجليزي», Peek's facepalm, «A little alien told me».
-- **Harder question:** two blanks, two different answers: *He ___ to me that he ___ his boss everything.*
-  (said / told).
+- **Harder question, short to answer:** two blanks, two different answers, and the viewer types only the two words:
+  *She ___ me what he ___ to her.* (told / said). (A first v2 used a long sentence; the owner: "too long, nobody will
+  type all that".)
 
 | # | Line |
 |---|---|
@@ -25,7 +26,7 @@ too much like a lesson", "no jokes", "the last question is too easy". What chang
 | 7 | يلا بسرعة: He.. me the news? told! She.. to me? اوعى! to في النص.. said! |
 | 8 | ومن غير شخص خالص؟ دي حلقة جاية. |
 | 9 | ولو حد سألك اتعلمت ده منين؟ A little alien told me. |
-| 10 | املا الفراغين في الكومنتات: He.. to me that he.. his boss everything. |
+| 10 | اكتب الكلمتين بس في الكومنتات: She.. me what he.. to her. |
 
 Sources as below; *tell + person + to-infinitive* for an instruction (*My doctor told me to stay home*) is on the same
 Cambridge page. *The whole building* = the people in it (told + people).

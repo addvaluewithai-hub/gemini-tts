@@ -46,3 +46,9 @@ Pace now 1.5–3.0 words/s; line medians 135–233 Hz (9.4 st). Voice 61.9 s, fi
 Picture: phone chat, crying dictionary, nightclub bouncer, the hug and the building, the boss's 🤨/👍, coloured quiz
 backgrounds. Passes: stills (hug unreadable as a hug → arms wrap the target; «قالّي → said me» over the message →
 moved), full render 1 + contact sheet (question bubble's Arabic overflowed → smaller), full render 2.
+
+## Version 2, round 2 (owner: "loved the new direction"; fix the comment question and the «اوعى» on screen)
+- Question: now *She ___ me what he ___ to her.* — "write just the two words" (`englishshorts-s03-v2q`, turn 1).
+- «اوعى» showed early: the captions joined a lone «اوعى!» to «يلا بسرعة» across the English words between them, so it
+  sat dimmed on screen from the start of the quiz. Groups are no longer joined across a gap of 0.6 s or more.
+- Voice 60.6 s, film 62.9 s; −15.3 LUFS, true peak −1.6 dBFS.
