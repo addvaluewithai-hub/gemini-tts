@@ -1,3 +1,38 @@
+# said ولا told؟ جاوب بسرعة ⏱️ #Shorts — version 2
+
+**Version 2, after the owner's notes on v1:** "the voice sounds slow / odd", "the visuals aren't exciting — it looks
+too much like a lesson", "no jokes", "the last question is too easy". What changed:
+- **Voice:** v1's direction asked for a tiny pause before every English word and to say it slower — that made it slow
+  and choppy (v1 pace 1.0–2.8 words/s). v2 asks for fast comedy-explainer energy, no pauses; the cut tightens gaps
+  and speeds three long lines by 5–6%. Film 64.2 s (v1: 78.7 s).
+- **A story instead of cards:** one sentence all film long, *My doctor ___ me to stay home.* — typed on a phone to the
+  boss, with said/told as keyboard suggestions; a crying dictionary; *said* as a nightclub bouncer in sunglasses
+  (the person can't get in straight after it; *to* with a VIP pass walks them in); *told* as a hug that ends up
+  hugging a whole building; the boss replying 🤨, then 👍 when it's fixed. Each scene has its own colour and place.
+- **Jokes:** «والقاموس دلوقتي بيعيّط», the bouncer, «told the whole building», «هيصدّق إنك عيّان.. بس مش هيصدّق
+  الإنجليزي», Peek's facepalm, «A little alien told me».
+- **Harder question:** two blanks, two different answers: *He ___ to me that he ___ his boss everything.*
+  (said / told).
+
+| # | Line |
+|---|---|
+| 1 | جاوب بسرعة: said ولا told؟ |
+| 2 | لو قلت said.. يبقى ترجمت «قالّي» حرف بحرف.. والقاموس دلوقتي بيعيّط. |
+| 3 | Cambridge بيقول: say does not take an indirect object. يعني said زي البودي جارد: الشخص مايعدّيش بعدها على طول.. لازم to تدخّله: said to me. |
+| 4 | أما told؟ دي حضن: told me.. told us.. told the whole building. |
+| 5 | تخيّل تبعت لمديرك: My doctor said me to stay home. هيصدّق إنك عيّان.. بس مش هيصدّق الإنجليزي. |
+| 6 | الصح: My doctor told me to stay home. شخص بعد الفعل على طول؟ told. |
+| 7 | يلا بسرعة: He.. me the news? told! She.. to me? اوعى! to في النص.. said! |
+| 8 | ومن غير شخص خالص؟ دي حلقة جاية. |
+| 9 | ولو حد سألك اتعلمت ده منين؟ A little alien told me. |
+| 10 | املا الفراغين في الكومنتات: He.. to me that he.. his boss everything. |
+
+Sources as below; *tell + person + to-infinitive* for an instruction (*My doctor told me to stay home*) is on the same
+Cambridge page. *The whole building* = the people in it (told + people).
+
+---
+
+## Version 1 (kept for the record)
 # said ولا told؟ جاوب بسرعة ⏱️ #Shorts
 
 **English Shorts s03.** The formula: a quiz hook → Cambridge's rule, explained in Arabic → a plain picture

@@ -1,17 +1,16 @@
-# Transcript — English Shorts s03: said / told
+# Transcript — English Shorts s03 (v2): said / told
 
-Final cut: voice 76.4 s, film 78.7 s with the end card. English in General American (IPA-tagged).
+Final cut: voice 61.9 s, film 64.2 s with the end card. English in General American (IPA-tagged).
 
 | # | Time | Spoken | English gloss |
 |---|---|---|---|
-| 1 | 0:00.10–0:02.40 | جاوب بسرعة: said ولا told | Answer fast: said or told? |
-| 2 | 0:02.90–0:06.53 | لو قلت said يبقى ترجمت «قالتلي» حرف بحرف. | If you said 'said'.. you translated «قالتلي» (she said to me) word for word. |
-| 3 | 0:07.08–0:20.29 | قاموس Cambridge بيقول: say does not take an indirect object. يعني say مايجيش بعدها الشخص على طول. لو عايز تذكره: said to me. | The Cambridge dictionary says: say does not take an indirect object. So the person doesn't come straight after say. To mention them: said to me. |
-| 4 | 0:20.64–0:24.92 | و tell عادةً بييجي بعدها الشخص على طول: told me told us. | And tell usually has the person straight after it: told me, told us. |
-| 5 | 0:25.32–0:34.15 | بالبلدي: said و me زي مغناطيسين بيزقّوا بعض.. لازم to في النص. أما told و me بيلزقوا. | Plainly: said and me are like two magnets pushing each other apart.. you need to in between. But told and me.. stick together. |
-| 6 | 0:34.55–0:39.06 | فلو لقيت شخص لازق في الفعل.. يبقى أكيد told | So if a person is stuck straight to the verb.. it's definitely told. |
-| 7 | 0:39.51–0:46.03 | نرجع لجملتنا: She me me لازقة. يبقى told | Back to our sentence: She … me.. me is stuck to it. So: told. |
-| 8 | 0:46.48–1:01.25 | يلا جرّب: He me the news? told She us everything? told He to me? اوعى! فيه to في النص.. يبقى said | Try it: He … me the news? told. She … us everything? told. He … to me? Careful! There's to in between.. so: said. |
-| 9 | 1:01.70–1:06.07 | ولو مفيش شخص خالص؟ دي حكاية تانية.. ليها فيديو لوحدها. | And if there's no person at all? That's another story.. it gets its own video. |
-| 10 | 1:06.47–1:11.55 | ولو حد سألك اتعلمت ده منين؟ قوله: A little alien told me. | And if someone asks where you learned this? Tell them: A little alien told me. |
-| 11 | 1:12.00–1:16.17 | صحّحها في الكومنتات: My boss said me to wait. | Correct it in the comments: My boss said me to wait. |
+| 1 | 0:00.10–0:02.29 | جاوب بسرعة: said ولا told | Answer fast: said or told? |
+| 2 | 0:02.69–0:08.05 | لو قلت said يبقى ترجمت «قالّي» حرف بحرف.. والقاموس دلوقتي بيعيّط. | If you said 'said'.. you translated «قالّي» word for word.. and the dictionary is crying right now. |
+| 3 | 0:08.45–0:18.94 | Cambridge بيقول: say does not take an indirect object. يعني said زي البودي جارد: الشخص مايعدّيش بعدها على طول.. لازم to تدخّله: said to me. | Cambridge says: say does not take an indirect object. So said is like a bouncer: the person can't get in straight after it.. 'to' has to walk them in: said to me. |
+| 4 | 0:19.24–0:26.33 | أما told دي حضن: told me.. told us.. told the whole building. | But told? That's a hug: told me.. told us.. told the whole building. |
+| 5 | 0:26.68–0:33.75 | تخيّل تبعت لمديرك: My doctor said me to stay home. هيصدّق إنك عيّان.. بس مش هيصدّق الإنجليزي. | Imagine texting your boss: My doctor said me to stay home. He'll believe you're sick.. but he won't believe the English. |
+| 6 | 0:34.10–0:39.45 | الصح: My doctor told me to stay home. شخص بعد الفعل على طول؟ told | The right one: My doctor told me to stay home. A person straight after the verb? told. |
+| 7 | 0:39.80–0:47.74 | يلا بسرعة: He me the news? told She to me? اوعى! to في النص.. said | Quick: He … me the news? told! She … to me? Careful! 'to' in between.. said! |
+| 8 | 0:48.09–0:50.61 | ومن غير شخص خالص؟ دي حلقة جاية. | With no person at all? That's a coming episode. |
+| 9 | 0:50.91–0:54.70 | ولو حد سألك اتعلمت ده منين؟ A little alien told me. | And if anyone asks where you learned this? A little alien told me. |
+| 10 | 0:55.10–1:01.65 | املا الفراغين في الكومنتات: He to me that he his boss everything. | Fill both blanks in the comments: He … to me that he … his boss everything. |

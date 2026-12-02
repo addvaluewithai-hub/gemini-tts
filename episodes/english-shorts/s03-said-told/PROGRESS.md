@@ -38,3 +38,11 @@ Peek's face in the alien shot → moved), full render 1 + 40-frame contact sheet
 ## Still weak
 - The recogniser's Arabic-letter transcriptions of short English words (a human should listen).
 - The "back to the hook" scene reuses the hook card small; it could be bigger.
+
+## Version 2 (owner's notes on v1: slow/odd voice, lesson-like visuals, no jokes, easy question)
+Takes `englishshorts-s03-v2a` (lines 1–7, 9) and `-v2c` (8, 10). v2a's line 10 was heard as "He told me that he…" —
+if it really said *told* the question would give the answer away — so line 10 is from v2c (heard "He to me that he").
+Pace now 1.5–3.0 words/s; line medians 135–233 Hz (9.4 st). Voice 61.9 s, film 64.2 s; −15.3 LUFS, true peak −1.6 dBFS.
+Picture: phone chat, crying dictionary, nightclub bouncer, the hug and the building, the boss's 🤨/👍, coloured quiz
+backgrounds. Passes: stills (hug unreadable as a hug → arms wrap the target; «قالّي → said me» over the message →
+moved), full render 1 + contact sheet (question bubble's Arabic overflowed → smaller), full render 2.
