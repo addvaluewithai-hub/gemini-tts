@@ -1,0 +1,83 @@
+{
+ "level": -19.0,
+ "lead": 0.1,
+ "lines": [
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 0,
+   "maxpause": 0.45,
+   "gap": 0.5
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 1,
+   "maxpause": 0.45,
+   "gap": 0.55
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 2,
+   "maxpause": 0.45,
+   "gap": 0.35
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 3,
+   "maxpause": 0.45,
+   "gap": 0.4
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 4,
+   "maxpause": 0.45,
+   "gap": 0.4
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 5,
+   "maxpause": 0.45,
+   "gap": 0.45
+  },
+  {
+   "take": "a1",
+   "request": "englishshorts-s03-a1.json",
+   "turn": 6,
+   "maxpause": 0.45,
+   "gap": 0.45
+  },
+  {
+   "take": "c1",
+   "request": "englishshorts-s03-c1.json",
+   "turn": 7,
+   "maxpause": 0.5,
+   "gap": 0.45
+  },
+  {
+   "take": "c1",
+   "request": "englishshorts-s03-c1.json",
+   "turn": 8,
+   "maxpause": 0.45,
+   "gap": 0.4
+  },
+  {
+   "take": "c1",
+   "request": "englishshorts-s03-c1.json",
+   "turn": 9,
+   "maxpause": 0.45,
+   "gap": 0.45
+  },
+  {
+   "take": "c1",
+   "request": "englishshorts-s03-c1.json",
+   "turn": 10,
+   "maxpause": 0.45,
+   "gap": 0.2
+  }
+ ]
+}
