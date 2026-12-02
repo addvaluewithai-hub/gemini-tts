@@ -20,7 +20,7 @@ function flat(k) {
   };
 }
 // track: [[time, key, seconds to ease in], ...]   env(t): 0..1 voice level   blinks: [times]
-export function peekAt(t, track, env, { x = 540, y = 960, s = 1, rot = 0, blinks = [], talk = true } = {}) {
+export function peekAt(t, track, env, { x = 540, y = 960, s = 1, rot = 0, blinks = [], talk = true, card } = {}) {
   let cur = flat(track[0][1]), since = track[0][0];
   for (let i = 1; i < track.length; i++) { const [t0, k, d = 0.22] = track[i]; if (t <= t0) break; const next = flat(k); since = t0; cur = t >= t0 + d ? next : mix(cur, next, E.io3((t - t0) / d)); }
   let lid = cur.lid; for (const b of blinks) { const d = (t - b) * 30; if (d >= 0 && d < 6) lid = Math.max(lid, d < 2 ? (d + 1) / 2 : 1 - (d - 2) / 4); }
@@ -30,7 +30,7 @@ export function peekAt(t, track, env, { x = 540, y = 960, s = 1, rot = 0, blinks
   const e = { lid, lidR: cur.lidR, look: cur.look, lookY: cur.lookY, browL: cur.browL + v * 0.25, browR: cur.browR + v * 0.25, browTilt: cur.browTilt, eyeScale: cur.eyeScale, pupil: cur.pupil, squint: cur.squint,
     blush: cur.blush, sweat: cur.sweat, m, antL: cur.ant + kick + 3 * Math.sin(t * 2.1), antR: cur.ant - kick * 0.8 + 3 * Math.sin(t * 2.1 + 1.3) };
   const breathe = Math.sin(t * 2.4) * 3, nod = v * 5;
-  const svg = peek3d(e, { face: "pear", paper: "pockets", size: 1200, bg: false, grain: false, roll: false, tilt: cur.tilt + wob(t, since, 2.6, 5, 3), bob: cur.bobY + breathe - nod, shrug: cur.shrug,
+  const svg = peek3d(e, { face: "pear", paper: "pockets", size: 1200, bg: false, grain: false, roll: false, card, tilt: cur.tilt + wob(t, since, 2.6, 5, 3), bob: cur.bobY + breathe - nod, shrug: cur.shrug,
     armL: cur.lUp > 0.04 ? { x: cur.lx, y: cur.ly, front: cur.lFront > 0.5 } : null, armR: cur.rUp > 0.04 ? { x: cur.rx, y: cur.ry, front: cur.rFront > 0.5 } : null });
   return `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(rot)}) scale(${n2(s)}) translate(-600 -430)">${svg.replace("<svg ", '<svg overflow="visible" ')}</g>`;
 }
