@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Sound for English Shorts s03 (said / told): every effect is synthesised here (no samples) and lands on
+the same word cues as the picture (say_tell.js); a light music bed follows the scenes; mixed to about -15 LUFS.
+usage: sound.py timeline.json data.json voice.wav out_mix.wav"""
+import json, sys, subprocess, wave, re
+import numpy as np
+SR = 48000; TAU = 2 * np.pi
+tl = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); TOTAL = D["total"]
+W = lambda n, i: tl["lines"][n - 1]["words"][i]["s"]; LS = lambda n: tl["lines"][n - 1]["t0"]; LE = lambda n: tl["lines"][n - 1]["t1"]
+WE = lambda n, i: tl["lines"][n - 1]["words"][i]["e"]
+S = dict(s2=LS(3) - 0.16, s3=LS(4) - 0.16, s4=LS(5) - 0.16, s5=LS(7) - 0.16, s6=LS(8) - 0.16, s7=LS(9) - 0.16, s8=LS(10) - 0.16, end=tl["voice_end"] + 0.3)
+rs = np.random.RandomState(7)
+def tt(d): return np.arange(int(d * SR)) / SR
+def noise(d, lo=0, hi=24000):
+    n = int(d * SR); x = rs.randn(n); X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); X[(f < lo) | (f > hi)] = 0; y = np.fft.irfft(X, n); return y / (np.max(np.abs(y)) + 1e-9)
+def env(t, a=0.005, r=8): return np.minimum(1, t / a) * np.exp(-t * r)
+def sweepn(d, f0, f1, bw=0.5, g=1):           # noise whose band slides from f0 to f1: whooshes
+    n = int(d * SR); out = np.zeros(n); k = 8
+    for j in range(k):
+        a, b = int(j * n / k), int((j + 1) * n / k); fc = f0 * (f1 / f0) ** ((j + .5) / k); seg = noise((b - a) / SR + 0.02, fc * (1 - bw / 2), fc * (1 + bw / 2))[:b - a]; out[a:b] = seg
+    t = tt(d)[:n]; return out * np.sin(np.pi * t / d) ** 1.5 * g
+def tone(f, d, r=6, a=0.004, harm=(1, 0.3, 0.1), vib=0):
+    t = tt(d); ph = TAU * np.cumsum(np.full(len(t), 1.0) * (f if np.isscalar(f) else f)) / SR
+    if vib: ph = ph + vib * np.sin(TAU * 6 * t)
+    return sum(h * np.sin((i + 1) * ph) for i, h in enumerate(harm)) * env(t, a, r)
+def glide(f0, f1, d, r=5, harm=(1, .2)): t = tt(d); return tone(f0 * (f1 / f0) ** (t / d), d, r, harm=harm)
+note = lambda semi: 220.0 * 2 ** (semi / 12)       # semitones from A3
+def add(*a):
+    n = max(len(x) for x in a); out = np.zeros(n)
+    for x in a: out[:len(x)] += x
+    return out
+class Bus:
+    def __init__(s): s.x = np.zeros(int((TOTAL + 1) * SR))
+    def put(s, t, y, g=1.0):
+        a = int(max(0, t) * SR); b = min(len(s.x), a + len(y))
+        if b > a: s.x[a:b] += y[:b - a] * g
+fx = Bus(); mu = Bus()
+# ---- effects
+def thud(g=1, f=70): t = tt(0.35); return (np.sin(TAU * (f * t + 40 * (1 - np.exp(-t * 20)) / 20)) * np.exp(-t * 11) + noise(0.35, 80, 900) * np.exp(-t * 40) * 0.5) * g
+def click(f=2400, g=1): t = tt(0.06); return (noise(0.06, 1500, 9000) * np.exp(-t * 160) + np.sin(TAU * f * t) * np.exp(-t * 110) * 0.5) * g
+def ding(semi, g=1, d=0.9): return add(tone(note(semi + 24), d, 5, harm=(1, 0, 0.35, 0, 0.12)), tone(note(semi + 36), d * 0.6, 9, harm=(0.4,))) * g
+def poof(g=1): return add(sweepn(0.5, 300, 1800, 0.9) * 0.8, glide(160, 70, 0.4, 7) * 0.7) * g
+def hiss(d=0.5, g=1): t = tt(d); return noise(d, 3500, 11000) * np.minimum(1, t / 0.02) * np.exp(-t * (3.2 / d)) * g
+def whoosh(d=0.4, up=True, g=1): return sweepn(d, 300 if up else 3000, 3000 if up else 300, 0.8, g)
+def boing(g=1): t = tt(0.4); f = 260 + 220 * np.exp(-t * 9) * np.cos(TAU * 9 * t); return np.sin(TAU * np.cumsum(f) / SR) * env(t, 0.004, 8) * g
+def cough(g=1): t = tt(0.2); return (noise(0.2, 300, 2600) * np.minimum(1, t / 0.008) * np.exp(-t * 24) + glide(200, 120, 0.2, 18) * 0.5) * g
+
+def siren(d, g=1): t = tt(d); f = 700 + 260 * np.sign(np.sin(TAU * 3.2 * t)); return (np.sin(TAU * np.cumsum(f) / SR) * 0.6 + np.sin(2 * TAU * np.cumsum(f) / SR) * 0.2) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.08) * g
+def water(d, g=1): t = tt(d); return noise(d, 500, 5000) * (0.6 + 0.4 * np.sin(TAU * 11 * t + 3 * np.sin(TAU * 3 * t))) * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.15) * g
+def chirp(g=1): return np.concatenate([glide(2600, 3900, 0.07, 20, (1,)), np.zeros(int(.04 * SR)), glide(3000, 4300, 0.06, 20, (1,))]) * g
+def choir(d, g=1):
+    t = tt(d); out = np.zeros(len(t))
+    for semi, a in ((3, 1), (7, .8), (10, .8), (15, .6), (19, .4)):
+        for det in (-0.06, 0.05): out += a * np.sin(TAU * note(semi + det) * t + 0.4 * np.sin(TAU * 5.2 * t))
+    return out * np.minimum(1, t / 0.25) * np.minimum(1, (d - t) / 0.4) * g / 6
+def trill(d, g=1): t = tt(d); f = 1250 + 330 * np.sign(np.sin(TAU * 13 * t)); return np.sin(TAU * np.cumsum(f) / SR) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.1) * (0.7 + 0.3 * np.sin(TAU * 13 * t)) * g
+def bell(g=1): t = tt(2.2); return sum(a * np.sin(TAU * f * t) * np.exp(-t * r) for f, a, r in ((1318, 1, 2.2), (2637, .5, 3.5), (3951, .3, 5), (5274, .15, 7), (1975, .25, 3))) * np.minimum(1, t / 0.002) * g
+
+P = fx.put
+land = lambda t0, d=0.42: t0 + d * 0.36
+tick = lambda g=1: click(3200, g)
+# 1. hook: phone, typing, the ring; said goes in; قالّي → said me; the dictionary sobs
+P(0.05, click(1800, 0.6), 0.25); P(0.12, ding(9, d=0.3), 0.1)
+k = 0
+while 0.1 + k * 0.25 < LS(2) + 0.1: P(0.1 + k * 0.25, tick(0.6), 0.25 + 0.015 * k); k += 1
+P(W(2, 2) - 0.08, whoosh(0.3), 0.2); P(W(2, 2) + 0.22, click(1200), 0.4); P(W(2, 5) - 0.1, click(900), 0.3); P(W(2, 5) + 0.15, glide(300, 600, 0.15, 6, (1,)), 0.1)
+P(W(2, 6) - 0.1, glide(420, 260, 0.35, 6, (1, .4)), 0.16)
+bk = W(2, 8) - 0.1; P(bk, boing(0.8), 0.18)
+for k2 in range(4): P(bk + 0.25 + k2 * 0.22, glide(520 - k2 * 30, 380 - k2 * 30, 0.2, 6, (1, .3)), 0.07)
+# 2. bouncer: neon hum, the bouncer steps in, "me" walks up and is stopped, "to" walks it in, the rope opens
+P(S["s2"], whoosh(0.4), 0.25); P(S["s2"], noise(max(0.5, S["s3"] - S["s2"]), 60, 180) * 0.6, 0.05)
+for i in range(2, 9): P(W(3, i) - 0.05, click(2300, 0.4), 0.1)
+P(W(3, 10) - 0.1, thud(1.0, 60), 0.45)
+for k2 in range(3): P(W(3, 14) - 0.1 + k2 * 0.13, thud(0.3, 170), 0.15)
+P(W(3, 15) - 0.1, thud(0.9, 80), 0.4); P(W(3, 15) - 0.05, boing(0.9), 0.15)
+P(W(3, 19) - 0.1, whoosh(0.3), 0.15); P(W(3, 21) - 0.1, ding(9, d=0.4), 0.12); P(W(3, 22) - 0.1, click(2600), 0.45); [P(W(3, 22) + k2 * 0.06, ding([7, 11, 14][k2], d=0.4), 0.12) for k2 in range(3)]
+# 3. hug: squish, squish, then the building rumbles up
+P(S["s3"] - 0.16, whoosh(0.32), 0.25)
+for tm in (W(4, 4) - 0.1, W(4, 6) - 0.1): P(tm, sweepn(0.3, 300, 900, 0.8), 0.18); P(tm + 0.1, ding(12, d=0.4), 0.12)
+P(W(4, 8) - 0.1, noise(0.8, 40, 200), 0.35); P(W(4, 8) - 0.1, thud(1.2, 45), 0.5); P(W(4, 11) - 0.05, choir(1.0), 0.25)
+# 4. chat: typing, send, typing dots, the 🤨, Peek's facepalm, the edit, 👍
+P(S["s4"], whoosh(0.35), 0.25)
+for i in range(3, 10): P(W(5, i) - 0.02, click(2400, 0.5), 0.15)
+P(W(5, 9) + 0.25, glide(800, 1400, 0.12, 8, (1,)), 0.12); P(W(5, 10) - 0.1, tone(1100, 0.12, 12, harm=(1,)), 0.1); P(W(5, 10) - 0.1, boing(0.7), 0.14)
+P(W(5, 13) - 0.1, thud(0.6, 120), 0.3); P(W(5, 13), noise(0.15, 800, 4000) * np.exp(-tt(0.15) * 20), 0.25)
+P(W(6, 3) - 0.1, click(2600), 0.4); P(W(6, 3) - 0.05, ding(9, d=0.4), 0.12); P(W(6, 7) + 0.1, ding(12, d=0.5), 0.14); P(W(6, 7) + 0.17, ding(16, d=0.6), 0.14)
+P(W(6, 13) - 0.08, thud(0.8, 70), 0.35)
+# 5. quiz
+P(S["s5"] - 0.16, whoosh(0.3), 0.3)
+for a_, b_, trap in ((2, 6, None), (7, 14, 10)):
+    t0, tA = W(7, a_) - 0.15, W(7, b_) - 0.06; P(t0, click(1400), 0.35); stop = W(7, trap) - 0.1 if trap else tA
+    k3 = 0
+    while t0 + 0.2 + k3 * 0.2 < stop: P(t0 + 0.2 + k3 * 0.2, tick(0.5), 0.2); k3 += 1
+    if trap: P(stop, siren(0.5), 0.08); P(stop, whoosh(0.25), 0.25); P(stop + 0.1, boing(0.8), 0.14)
+    P(tA, ding(12, d=0.5), 0.15); P(tA + 0.07, ding(16, d=0.6), 0.15); P(tA, click(2400), 0.35)
+# 6–8
+P(S["s6"], whoosh(0.35), 0.25); P(W(8, 4) - 0.1, click(1200), 0.3)
+P(S["s7"] - 0.16, whoosh(0.32), 0.25); P(W(9, 10) + 0.05, click(3000), 0.45); [P(W(9, 10) + 0.05 + k2 * 0.07, ding([0, 4, 7, 12][k2], d=0.5), 0.13) for k2 in range(4)]
+P(S["s8"] - 0.16, whoosh(0.35), 0.25); P(W(10, 0) - 0.12, click(1400), 0.35); P(W(10, 0) - 0.1, ding(4, d=0.5), 0.15); P(LE(10) - 0.1, boing(0.7), 0.15)
+aE = S["end"]; P(aE, whoosh(0.4), 0.3); P(aE + 0.3, bell(), 0.28); P(aE + 0.85, bell(), 0.12); P(aE + 0.55, ding(11, d=0.7), 0.15)
+# ---- music: a sneaky plucked bass and marimba that change character with the scenes
+def pluck(semi, d=0.5, g=1): return tone(note(semi - 24), d, 7, 0.003, (1, .5, .25, .12)) * g
+def marimba(semi, g=1): return add(tone(note(semi), 0.5, 9, 0.002, (1, 0, 0, .25)), tone(note(semi + 12), 0.2, 22, 0.002, (0.3,))) * g
+def shaker(g=1): t = tt(0.06); return noise(0.06, 5000, 12000) * np.exp(-t * 70) * g
+def pad(semis, d, g=1):
+    t = tt(d); out = sum(np.sin(TAU * note(s) * t) + 0.5 * np.sin(TAU * note(s) * 1.003 * t) for s in semis); return out * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.5) * g / len(semis)
+BPM = 104; beat = 60 / BPM
+def section(t0, t1, riff, lead=None, shake=True, g=1.0):
+    k = 0; t = t0
+    while t < t1 - 0.05:
+        s = riff[k % len(riff)]
+        if s is not None: mu.put(t, pluck(s, 0.45), 0.5 * g)
+        if lead and lead[k % len(lead)] is not None: mu.put(t, marimba(lead[k % len(lead)]), 0.22 * g)
+        if shake and k % 2 == 1: mu.put(t, shaker(), 0.12 * g)
+        k += 1; t += beat / 2
+sneak = [0, None, 3, None, 5, 6, 7, None, 0, None, 3, None, 2, None, -2, None]; sneakLead = [None, None, None, 12, None, None, None, 15, None, None, None, 12, None, 10, None, None]
+march = [0, 0, 7, None, 0, 0, 7, 5, 3, 3, 10, None, 3, 3, 7, 5]; marchLead = [12, None, 15, 12, 19, None, 15, None, 15, None, 19, 15, 22, None, 19, None]
+calm = [3, None, None, None, 10, None, None, None, 8, None, None, None, 10, None, None, None]
+happy = [3, None, 10, None, 7, None, 10, None, 8, None, 12, None, 10, None, 14, None]; happyLead = [15, 19, 22, None, 19, 22, 27, None, 20, 24, 27, None, 22, 26, 29, None]
+section(0.0, S["s2"], happy, happyLead, g=0.85); section(S["s2"], S["s3"], sneak, sneakLead, g=0.9)
+section(S["s3"], S["s5"], happy, happyLead, g=0.8); section(S["s5"], S["s6"], march, marchLead, g=0.85)
+section(S["s6"], S["end"] - 0.05, happy, happyLead, g=0.8)
+def load(p):
+    f = wave.open(p); x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(np.float64) / 32768; assert f.getframerate() == SR; return x
+def save(p, x):
+    f = wave.open(p, "w"); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); f.close()
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sys.argv[3], "-af", "highpass=f=70,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=2.2", "-ar", str(SR), sys.argv[4] + ".voice.wav"], check=True)
+v = load(sys.argv[4] + ".voice.wav"); n = int(TOTAL * SR); voice = np.zeros(n); voice[:min(n, len(v))] = v[:n]
+# duck the music a little under the voice
+H = SR // 50; lv = np.array([np.sqrt(np.mean(voice[i:i + H] ** 2)) for i in range(0, n, H)]); talk = (lv > 0.01).astype(float); sm = np.zeros(len(talk)); q = 0.0
+for i in range(len(talk)): q += (talk[i] - q) * (0.3 if talk[i] > q else 0.06); sm[i] = q
+duck = np.repeat(1 - 0.45 * sm, H)[:n]
+mix = voice + fx.x[:n] * float(sys.argv[5] if len(sys.argv) > 5 else 0.2) + mu.x[:n] * duck * float(sys.argv[6] if len(sys.argv) > 6 else 0.17)
+fade = int(0.25 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+out = sys.argv[4]; save(out + ".raw.wav", mix * 0.7); save(out + ".fx.wav", fx.x[:n] * 0.5); save(out + ".music.wav", mu.x[:n] * 0.5)
+r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out + ".raw.wav", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]); gain = -15.0 - I
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out + ".raw.wav", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.74:attack=3:release=60:level=disabled", "-ar", "48000", out], check=True)
+r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+print("integrated", re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1], "LUFS, true peak", re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1], "dBFS, gain applied", round(gain, 2))

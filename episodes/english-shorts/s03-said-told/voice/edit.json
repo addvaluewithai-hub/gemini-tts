@@ -1,0 +1,79 @@
+{
+ "level": -19.0,
+ "lead": 0.1,
+ "lines": [
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 0,
+   "maxpause": 0.35,
+   "gap": 0.4
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 1,
+   "maxpause": 0.35,
+   "gap": 0.4
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 2,
+   "maxpause": 0.35,
+   "gap": 0.3,
+   "tempo": 1.06
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 3,
+   "maxpause": 0.35,
+   "gap": 0.35
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 4,
+   "maxpause": 0.35,
+   "gap": 0.35,
+   "tempo": 1.05
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 5,
+   "maxpause": 0.35,
+   "gap": 0.35
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 6,
+   "maxpause": 0.5,
+   "gap": 0.35,
+   "tempo": 1.06
+  },
+  {
+   "take": "v2c",
+   "request": "englishshorts-s03-v2c.json",
+   "turn": 7,
+   "maxpause": 0.35,
+   "gap": 0.3
+  },
+  {
+   "take": "v2a",
+   "request": "englishshorts-s03-v2a.json",
+   "turn": 8,
+   "maxpause": 0.35,
+   "gap": 0.4
+  },
+  {
+   "take": "v2q",
+   "request": "englishshorts-s03-v2q.json",
+   "turn": 1,
+   "maxpause": 0.75,
+   "gap": 0.2
+  }
+ ]
+}

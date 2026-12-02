@@ -18,7 +18,13 @@ The channel and the app are not named yet: nothing on screen names either, and t
    dictionary says (no "never/أبداً" the source does not say).
 4. **Check the explanation on a person before recording.** Twice the owner did not understand a script I thought was
    clear; the simple version he got at once was the one told like to a friend (عايز آكل / متحمّس للأكل).
-5. One idea, one image, repeated: give the two options a colour and an action each and keep them all film long
+5. **The simplification must be true in the real world, not only in the film's examples.** If a rule only holds one
+   way (*said* is never followed straight by a person — but no person does not mean *said*: *tell a lie*), state it
+   that way only, and say plainly what it does not cover. Never give a rule and then an exception that breaks it in
+   the same film; a trap must be the rule working (*seven o'clock* is not seven things; *said to me* has *to* in
+   between).
+6. The simplification does not have to be a brand-new trick: a plain, clear explanation in everyday Arabic is fine.
+7. One idea, one image, repeated: give the two options a colour and an action each and keep them all film long
    (since = pink + a marker ring, for = blue + a counting hand).
 
 ## The formula (owner, 2 Dec 2026)
@@ -33,6 +39,10 @@ matter. The dictionary is quoted on screen by name in plain text (no logo).
   the same quiz mechanic (one item that looks like the other answer), the two together, then a payoff that applies
   the rule to the viewer (the owner loved "You've been saying it right for a whole minute.. since this video
   started"), and a fill-the-blank for the comments.
+- **The comment question:** a little hard (two blanks with different answers, or a trap), but **short to answer** —
+  the viewer types one or two words ("اكتب الكلمتين بس"); never a sentence to copy out.
+- **Not a lesson:** one situation all film long (a chat to the boss), a place and a colour per scene, the words acting
+  as characters (a bouncer, a hug), and 2–3 real jokes. Fast voice: no pauses before English words.
 - Longer than 60 s is fine.
 
 ## Peek and voice
