@@ -1,0 +1,38 @@
+# English Shorts — channel rules (from the owner's notes, Dec 2026)
+
+The channel and the app are not named yet: nothing on screen names either, and the app is not mentioned.
+
+## Audience and topics
+- Arabic speakers who already use English: mistakes that good speakers still make (B1 and up), not beginner rules.
+- The narration is Egyptian Arabic because it is understood everywhere and flows, but **the explanation must work for
+  any Arabic speaker**: never build it on an Egyptian-only phrase. Build it on meaning (or on a word all Arabs share,
+  like «منذ»).
+
+## How we explain (the part the owner pushed hardest on)
+1. **Start from something the viewer can see or do**, not a term. No "حرف جر", "فعل متعدّي", "preposition".
+2. **The test must not need the answer.** "Unpack the word" fails: if you could unpack it you would not make the
+   mistake. A good test uses something the viewer always knows (what they mean: a moment you can circle on the
+   calendar, or a length you count).
+3. **Be honest about what is a rule and what is memorised.** If a mistake has no rule you can work out (discuss
+   about), say so and make it memorable; do not dress a memory trick up as a rule. Never claim more than the
+   dictionary says (no "never/أبداً" the source does not say).
+4. **Check the explanation on a person before recording.** Twice the owner did not understand a script I thought was
+   clear; the simple version he got at once was the one told like to a friend (عايز آكل / متحمّس للأكل).
+5. One idea, one image, repeated: give the two options a colour and an action each and keep them all film long
+   (since = pink + a marker ring, for = blue + a counting hand).
+
+## Shape that works
+- **Hook = a quiz the viewer answers in two seconds** (the owner: "الهوك عجبني فشخ.. هنمشي عليه كتير"): the sentence
+  with a blank, two choices, a ticking countdown, then a light sting if they chose wrong.
+- Then: why we make it (from Arabic), the test, the hook's sentence answered by the test, a quick 3-item round with
+  the same quiz mechanic (one item that looks like the other answer), the two together, then a payoff that applies
+  the rule to the viewer (the owner loved "You've been saying it right for a whole minute.. since this video
+  started"), and a fill-the-blank for the comments.
+- Longer than 60 s is fine.
+
+## Peek and voice
+- Peek only (more characters later), hat card blank (`card: ""`).
+- Voice on Vertex, Puck; every English word in `<lang xml:lang="en-US"><phoneme alphabet="ipa">` tags. **Use animated
+  directions**: dry/deadpan directions made the model fall back to an Arabic accent on the English (s01 take b2).
+- Facts from the dictionary (Cambridge "Common mistakes" / English Grammar Today, Oxford Learner's), cited in
+  `script.md`.

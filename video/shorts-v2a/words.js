@@ -111,3 +111,44 @@ export function study(t, { lamp = 1, letters = 1, tint = 0 } = {}) {
 export const wordDefs = `<filter id="wBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
   <linearGradient id="wStudy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151036"/><stop offset=".6" stop-color="${C.indigo}"/><stop offset="1" stop-color="#3B2C8C"/></linearGradient>
   <radialGradient id="wLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".42"/><stop offset=".55" stop-color="#FF9CCB" stop-opacity=".1"/><stop offset="1" stop-color="#FF9CCB" stop-opacity="0"/></radialGradient>`;
+
+// ---------------------------------------------------------------- time props (s02: since / for)
+// A wall calendar centred at the origin: rings, a red header, a big label ("2020"), a grid of days. circle 0..1
+// draws a marker ring round the label; flip 0..1 is a page turning over (the label underneath is `next`).
+export function calendar(t, { label = "2020", next = "", circle = 0, flip = 0, w = 420, h = 470, ink = C.ink, mark = C.pink } = {}) {
+  const grid = [...Array(20)].map((_, i) => `<rect x="${n2(-w / 2 + 40 + (i % 5) * (w - 80) / 5)}" y="${n2(h * 0.18 + Math.floor(i / 5) * 46)}" width="${n2((w - 80) / 5 - 12)}" height="32" rx="8" fill="#E3E6EF"/>`).join("");
+  const page = (txt) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="34" fill="${C.white}"/><path d="M${-w / 2} ${-h / 2 + 34} a34 34 0 0 1 34 -34 H${w / 2 - 34} a34 34 0 0 1 34 34 V${-h / 2 + 90} H${-w / 2}Z" fill="${C.red}"/>
+    <text y="${n2(-h * 0.02)}" text-anchor="middle" font-family="Anton" font-size="${n2(h * 0.27)}" fill="${ink}">${esc(txt)}</text>${grid}`;
+  const rings = [-1, 1].map((s) => `<rect x="${n2(s * w * 0.25 - 12)}" y="${n2(-h / 2 - 30)}" width="24" height="62" rx="12" fill="#4A4F60"/>`).join("");
+  const turning = flip > 0 && flip < 1 ? `<g transform="translate(0 ${-h / 2}) scale(1 ${n2(Math.cos(flip * Math.PI))}) translate(0 ${h / 2})" opacity="${n2(1 - flip * 0.4)}">${page(label)}</g>` : "";
+  const ring = circle > 0 ? `<ellipse cx="0" cy="${n2(-h * 0.11)}" rx="${n2(w * 0.4)}" ry="${n2(h * 0.2)}" fill="none" stroke="${mark}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${n2(w * 2.1)}" stroke-dashoffset="${n2(w * 2.1 * (1 - circle))}" transform="rotate(-8)"/>` : "";
+  return `<rect x="${-w / 2 + 12}" y="${-h / 2 + 18}" width="${w}" height="${h}" rx="34" fill="${C.ink}" opacity=".35"/>${page(flip > 0 && flip < 1 ? next : label)}${turning}${ring}${rings}`;
+}
+// A wall clock (radius r) showing hour:minute; circle 0..1 rings the number `mark`.
+export function clock(t, { hour = 7, minute = 0, r = 190, circle = 0, mark = 7, color = C.pink } = {}) {
+  const ang = (h) => (h % 12) * 30 * Math.PI / 180;
+  let nums = ""; for (let i = 1; i <= 12; i++) { const a = ang(i); nums += `<text x="${n2(Math.sin(a) * r * 0.76)}" y="${n2(-Math.cos(a) * r * 0.76 + r * 0.09)}" text-anchor="middle" font-family="Anton" font-size="${n2(r * 0.24)}" fill="${C.ink}">${i}</text>`; }
+  const ha = ((hour % 12) + minute / 60) * 30, ma = minute * 6;
+  const ring = circle > 0 ? `<circle cx="${n2(Math.sin(ang(mark)) * r * 0.76)}" cy="${n2(-Math.cos(ang(mark)) * r * 0.76)}" r="${n2(r * 0.2)}" fill="none" stroke="${color}" stroke-width="12" stroke-dasharray="${n2(r * 1.3)}" stroke-dashoffset="${n2(r * 1.3 * (1 - circle))}" transform="rotate(-90 ${n2(Math.sin(ang(mark)) * r * 0.76)} ${n2(-Math.cos(ang(mark)) * r * 0.76)})"/>` : "";
+  return `<circle cx="10" cy="16" r="${r + 18}" fill="${C.ink}" opacity=".35"/><circle r="${r + 18}" fill="#4A4F60"/><circle r="${r}" fill="${C.white}"/>${nums}${ring}
+    <rect x="-9" y="${n2(-r * 0.48)}" width="18" height="${n2(r * 0.52)}" rx="9" fill="${C.ink}" transform="rotate(${n2(ha)})"/><rect x="-6" y="${n2(-r * 0.7)}" width="12" height="${n2(r * 0.74)}" rx="6" fill="${C.ink}" transform="rotate(${n2(ma)})"/>
+    <rect x="-3" y="${n2(-r * 0.74)}" width="6" height="${n2(r * 0.84)}" rx="3" fill="${C.red}" transform="rotate(${n2(t * 36)})"/><circle r="16" fill="${C.ink}"/>`;
+}
+// A counting hand: a big white cartoon glove, fingers raised = n (0..5, fractional = a finger rising).
+export function countHand(n, { cuff = K.verb } = {}) {
+  const fingers = [[-78, -118, 0.86, -14], [-28, -150, 1, -4], [22, -156, 1.04, 4], [70, -136, 0.92, 12]];
+  const up = (i) => clamp(n - (i + 1) + 1);                                         // index: 0 = first finger raised
+  const f = fingers.map(([x, y, s, r], i) => { const k = up(i + 1); const len = lerp(40, 120, k) * s;
+    return `<rect x="${x - 24}" y="${n2(-50 - len)}" width="48" height="${n2(len + 40)}" rx="24" fill="${C.white}" transform="rotate(${r * k} ${x} -50)"/>`; }).join("");
+  const tk = up(0), thumb = `<rect x="-26" y="-26" width="52" height="${n2(lerp(60, 120, tk))}" rx="26" fill="${C.white}" transform="translate(-108 20) rotate(${n2(lerp(-30, -62, tk))})"/>`;
+  return `<g><ellipse cx="10" cy="150" rx="140" ry="24" fill="${C.ink}" opacity=".3"/>${f}${thumb}<rect x="-110" y="-70" width="210" height="190" rx="80" fill="${C.white}"/>
+    <path d="M-60 60 C-30 80 30 80 60 60" fill="none" stroke="#D9DEEA" stroke-width="8" stroke-linecap="round"/><rect x="-92" y="104" width="174" height="60" rx="24" fill="${cuff}"/></g>`;
+}
+// a marker pen (pink), tip at the origin
+export const marker = (c = C.pink) => `<g transform="rotate(-35)"><rect x="-20" y="-210" width="40" height="160" rx="16" fill="${c}"/><rect x="-20" y="-210" width="40" height="50" rx="16" fill="${C.ink}" opacity=".25"/><path d="M-16 -52 L16 -52 L6 -6 L-6 -6Z" fill="#F1F5EA"/><path d="M-6 -6 L6 -6 L0 6Z" fill="${c}"/></g>`;
+// a countdown ring: k = time left 0..1
+export const timerRing = (k, r = 70) => `<circle r="${r}" fill="${C.ink}" opacity=".55"/><circle r="${r - 10}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="14"/><circle r="${r - 10}" fill="none" stroke="${k > 0.3 ? C.sun : C.red}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${n2(2 * Math.PI * (r - 10))}" stroke-dashoffset="${n2(2 * Math.PI * (r - 10) * (1 - k))}" transform="rotate(-90)"/>`;
+// a stopwatch showing s seconds
+export const stopwatch = (s, r = 170) => `<rect x="-34" y="${-r - 70}" width="68" height="50" rx="12" fill="#4A4F60"/><circle cx="10" cy="16" r="${r + 16}" fill="${C.ink}" opacity=".35"/><circle r="${r + 16}" fill="#4A4F60"/><circle r="${r}" fill="${C.white}"/>
+  <circle r="${r * 0.82}" fill="none" stroke="${K.verb}" stroke-width="16" stroke-dasharray="${n2(2 * Math.PI * r * 0.82)}" stroke-dashoffset="${n2(2 * Math.PI * r * 0.82 * (1 - (s % 60) / 60))}" transform="rotate(-90)"/>
+  <text y="${n2(r * 0.2)}" text-anchor="middle" font-family="Anton" font-size="${n2(r * 0.62)}" fill="${C.ink}">${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}</text>`;
